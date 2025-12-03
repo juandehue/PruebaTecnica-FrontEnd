@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>{{isEdit ? 'Editar' : 'Crear'}} Producto</h2>
+  <form (ngSubmit)="save()">
+    <div class="mb-3">
+      <label class="form-label">SKU</label>
+      <input class="form-control" [(ngModel)]="product.sku" name="sku" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input class="form-control" [(ngModel)]="product.name" name="name" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Precio</label>
+      <input class="form-control" type="number" [(ngModel)]="product.price" name="price" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Marca</label>
+      <input class="form-control" [(ngModel)]="product.brand" name="brand" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Descripción</label>
+      <textarea class="form-control" [(ngModel)]="product.description" name="description"></textarea>
+    </div>
+    <div class="d-flex">
+      <button class="btn btn-primary ">{{isEdit ? 'Actualizar' : 'Crear'}}</button>
+      <a class="btn btn-secondary ms-2" routerLink="/products">Cancelar</a>
+    </div>
+
+  </form>
+</div>
